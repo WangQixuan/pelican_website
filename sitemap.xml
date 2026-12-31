@@ -6,56 +6,56 @@ xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 
 <url>
 <loc>https://www.wangqixuan.cn/</loc>
-<lastmod>2026-12-31T09:45:06-00:00</lastmod>
+<lastmod>2026-12-31T09:50:25-00:00</lastmod>
 <changefreq>daily</changefreq>
 <priority>0.5</priority>
 </url>
 
 <url>
 <loc>https://www.wangqixuan.cn/404.html</loc>
-<lastmod>2026-12-31T09:45:06-00:00</lastmod>
+<lastmod>2026-12-31T09:50:25-00:00</lastmod>
 <changefreq>daily</changefreq>
 <priority>0.5</priority>
 </url>
 
 <url>
 <loc>https://www.wangqixuan.cn/archives.html</loc>
-<lastmod>2026-12-31T09:45:06-00:00</lastmod>
+<lastmod>2026-12-31T09:50:25-00:00</lastmod>
 <changefreq>daily</changefreq>
 <priority>0.5</priority>
 </url>
 
 <url>
 <loc>https://www.wangqixuan.cn/author/qixuan-wang.html</loc>
-<lastmod>2026-12-31T09:45:06-00:00</lastmod>
+<lastmod>2026-12-31T09:50:25-00:00</lastmod>
 <changefreq>daily</changefreq>
 <priority>0.5</priority>
 </url>
 
 <url>
 <loc>https://www.wangqixuan.cn/authors.html</loc>
-<lastmod>2026-12-31T09:45:06-00:00</lastmod>
+<lastmod>2026-12-31T09:50:25-00:00</lastmod>
 <changefreq>daily</changefreq>
 <priority>0.5</priority>
 </url>
 
 <url>
 <loc>https://www.wangqixuan.cn/blogs/</loc>
-<lastmod>2026-12-31T09:45:06-00:00</lastmod>
+<lastmod>2026-12-31T09:50:25-00:00</lastmod>
 <changefreq>daily</changefreq>
 <priority>0.5</priority>
 </url>
 
 <url>
 <loc>https://www.wangqixuan.cn/blogs/publications/chemsci-d3sc03722c.html</loc>
-<lastmod>2024-04-01T10:00:00+08:00</lastmod>
+<lastmod>2026-12-31T17:48:00+08:00</lastmod>
 <changefreq>monthly</changefreq>
 <priority>0.5</priority>
 </url>
 
 <url>
 <loc>https://www.wangqixuan.cn/blogs/softwares/mlspm.html</loc>
-<lastmod>2026-04-17T16:00:00+08:00</lastmod>
+<lastmod>2026-12-31T17:48:00+08:00</lastmod>
 <changefreq>monthly</changefreq>
 <priority>0.5</priority>
 </url>
@@ -69,28 +69,28 @@ xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 
 <url>
 <loc>https://www.wangqixuan.cn/blogs/softwares/pku_to_xmol.html</loc>
-<lastmod>2025-11-15T17:00:00+08:00</lastmod>
+<lastmod>2026-12-31T17:48:00+08:00</lastmod>
 <changefreq>monthly</changefreq>
 <priority>0.5</priority>
 </url>
 
 <url>
 <loc>https://www.wangqixuan.cn/categories.html</loc>
-<lastmod>2026-12-31T09:45:06-00:00</lastmod>
+<lastmod>2026-12-31T09:50:25-00:00</lastmod>
 <changefreq>daily</changefreq>
 <priority>0.5</priority>
 </url>
 
 <url>
 <loc>https://www.wangqixuan.cn/category/publications.html</loc>
-<lastmod>2026-12-31T09:45:06-00:00</lastmod>
+<lastmod>2026-12-31T09:50:25-00:00</lastmod>
 <changefreq>daily</changefreq>
 <priority>0.5</priority>
 </url>
 
 <url>
 <loc>https://www.wangqixuan.cn/category/softwares.html</loc>
-<lastmod>2026-12-31T09:45:06-00:00</lastmod>
+<lastmod>2026-12-31T09:50:25-00:00</lastmod>
 <changefreq>daily</changefreq>
 <priority>0.5</priority>
 </url>
@@ -111,63 +111,105 @@ xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 
 <url>
 <loc>https://www.wangqixuan.cn/search.html</loc>
-<lastmod>2026-12-31T09:45:06-00:00</lastmod>
+<lastmod>2026-12-31T09:50:25-00:00</lastmod>
 <changefreq>daily</changefreq>
 <priority>0.5</priority>
 </url>
 
 <url>
 <loc>https://www.wangqixuan.cn/tag/ai-agent.html</loc>
-<lastmod>2026-12-31T09:45:06-00:00</lastmod>
+<lastmod>2026-12-31T09:50:25-00:00</lastmod>
+<changefreq>daily</changefreq>
+<priority>0.5</priority>
+</url>
+
+<url>
+<loc>https://www.wangqixuan.cn/tag/alkaloids.html</loc>
+<lastmod>2026-12-31T09:50:25-00:00</lastmod>
+<changefreq>daily</changefreq>
+<priority>0.5</priority>
+</url>
+
+<url>
+<loc>https://www.wangqixuan.cn/tag/c-h-functionalization.html</loc>
+<lastmod>2026-12-31T09:50:25-00:00</lastmod>
 <changefreq>daily</changefreq>
 <priority>0.5</priority>
 </url>
 
 <url>
 <loc>https://www.wangqixuan.cn/tag/chatbot.html</loc>
-<lastmod>2026-12-31T09:45:06-00:00</lastmod>
+<lastmod>2026-12-31T09:50:25-00:00</lastmod>
+<changefreq>daily</changefreq>
+<priority>0.5</priority>
+</url>
+
+<url>
+<loc>https://www.wangqixuan.cn/tag/chrome-extension.html</loc>
+<lastmod>2026-12-31T09:50:25-00:00</lastmod>
 <changefreq>daily</changefreq>
 <priority>0.5</priority>
 </url>
 
 <url>
 <loc>https://www.wangqixuan.cn/tag/desktop-application.html</loc>
-<lastmod>2026-12-31T09:45:06-00:00</lastmod>
+<lastmod>2026-12-31T09:50:25-00:00</lastmod>
 <changefreq>daily</changefreq>
 <priority>0.5</priority>
 </url>
 
 <url>
 <loc>https://www.wangqixuan.cn/tag/lab-management.html</loc>
-<lastmod>2026-12-31T09:45:06-00:00</lastmod>
+<lastmod>2026-12-31T09:50:25-00:00</lastmod>
 <changefreq>daily</changefreq>
 <priority>0.5</priority>
 </url>
 
 <url>
-<loc>https://www.wangqixuan.cn/tag/plugins.html</loc>
-<lastmod>2026-12-31T09:45:06-00:00</lastmod>
+<loc>https://www.wangqixuan.cn/tag/masslynx.html</loc>
+<lastmod>2026-12-31T09:50:25-00:00</lastmod>
 <changefreq>daily</changefreq>
 <priority>0.5</priority>
 </url>
 
 <url>
-<loc>https://www.wangqixuan.cn/tag/thinkings.html</loc>
-<lastmod>2026-12-31T09:45:06-00:00</lastmod>
+<loc>https://www.wangqixuan.cn/tag/natural-products.html</loc>
+<lastmod>2026-12-31T09:50:25-00:00</lastmod>
 <changefreq>daily</changefreq>
 <priority>0.5</priority>
 </url>
 
 <url>
-<loc>https://www.wangqixuan.cn/tag/total-syntheses.html</loc>
-<lastmod>2026-12-31T09:45:06-00:00</lastmod>
+<loc>https://www.wangqixuan.cn/tag/pku-reagent-platform.html</loc>
+<lastmod>2026-12-31T09:50:25-00:00</lastmod>
+<changefreq>daily</changefreq>
+<priority>0.5</priority>
+</url>
+
+<url>
+<loc>https://www.wangqixuan.cn/tag/total-synthesis.html</loc>
+<lastmod>2026-12-31T09:50:25-00:00</lastmod>
+<changefreq>daily</changefreq>
+<priority>0.5</priority>
+</url>
+
+<url>
+<loc>https://www.wangqixuan.cn/tag/wpf.html</loc>
+<lastmod>2026-12-31T09:50:25-00:00</lastmod>
+<changefreq>daily</changefreq>
+<priority>0.5</priority>
+</url>
+
+<url>
+<loc>https://www.wangqixuan.cn/tag/x-mol.html</loc>
+<lastmod>2026-12-31T09:50:25-00:00</lastmod>
 <changefreq>daily</changefreq>
 <priority>0.5</priority>
 </url>
 
 <url>
 <loc>https://www.wangqixuan.cn/tags.html</loc>
-<lastmod>2026-12-31T09:45:06-00:00</lastmod>
+<lastmod>2026-12-31T09:50:25-00:00</lastmod>
 <changefreq>daily</changefreq>
 <priority>0.5</priority>
 </url>
