@@ -13,6 +13,11 @@ url = "/pages/link.html"
 title = "Link"
 
 [[input.files]]
+path = "blogs/softwares/pku_reagent.html"
+url = "/blogs/softwares/pku_reagent.html"
+title = "PKU ReAgent：把试剂采购、库存与危废管理搬进聊天窗口"
+
+[[input.files]]
 path = "blogs/softwares/mlspm.html"
 url = "/blogs/softwares/mlspm.html"
 title = "MassLynxSampleMonitor"

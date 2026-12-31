@@ -1,5 +1,117 @@
 <?xml version="1.0" encoding="utf-8"?>
-<feed xmlns="http://www.w3.org/2005/Atom"><title>Qixuan Wang's Personal Page - softwares</title><link href="https://www.wangqixuan.cn/" rel="alternate"/><link href="https://www.wangqixuan.cn/feeds/softwares.atom.xml" rel="self"/><id>https://www.wangqixuan.cn/</id><updated>2026-04-17T16:00:00+08:00</updated><subtitle>Qixuan Wang's Personal Page</subtitle><entry><title>MassLynxSampleMonitor</title><link href="https://www.wangqixuan.cn/blogs/softwares/mlspm.html" rel="alternate"/><published>2026-04-17T16:00:00+08:00</published><updated>2026-04-17T16:00:00+08:00</updated><author><name>Qixuan Wang</name></author><id>tag:www.wangqixuan.cn,2026-04-17:/blogs/softwares/mlspm.html</id><summary type="html">A desktop application to monitor Waters® MassLynx sample panel status, based on &lt;span class="caps"&gt;WPF&lt;/span&gt;.</summary><content type="html">&lt;h1 id="masslynx-v20"&gt;MassLynx样品盘监控程序&amp;nbsp;v2.0&lt;/h1&gt;
+<feed xmlns="http://www.w3.org/2005/Atom"><title>Qixuan Wang's Personal Page - softwares</title><link href="https://www.wangqixuan.cn/" rel="alternate"/><link href="https://www.wangqixuan.cn/feeds/softwares.atom.xml" rel="self"/><id>https://www.wangqixuan.cn/</id><updated>2026-12-31T18:00:00+08:00</updated><subtitle>Qixuan Wang's Personal Page</subtitle><entry><title>PKU ReAgent：把试剂采购、库存与危废管理搬进聊天窗口</title><link href="https://www.wangqixuan.cn/blogs/softwares/pku_reagent.html" rel="alternate"/><published>2026-12-31T18:00:00+08:00</published><updated>2026-12-31T18:00:00+08:00</updated><author><name>Qixuan Wang</name></author><id>tag:www.wangqixuan.cn,2026-12-31:/blogs/softwares/pku_reagent.html</id><summary type="html">&lt;span class="caps"&gt;PKU&lt;/span&gt; ReAgent 是一个接入飞书和企业微信的试剂管理 Agent，用对话完成北京大学试剂平台的采购、库存清理、管控品购买与危废提交。项目目前仍在测试，暂未开源；本项目与本文均基于 &lt;span class="caps"&gt;AI&lt;/span&gt; Coding&amp;nbsp;产生。</summary><content type="html">&lt;h1 id="pku-reagent"&gt;&lt;span class="caps"&gt;PKU&lt;/span&gt;&amp;nbsp;ReAgent：把试剂采购、库存与危废管理搬进聊天窗口&lt;/h1&gt;
+&lt;blockquote&gt;
+&lt;p&gt;&lt;strong&gt;项目状态说明&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;&lt;span class="caps"&gt;PKU&lt;/span&gt; ReAgent&amp;nbsp;目前仍在测试阶段，代码暂未开源。如有需要，欢迎联系我。&lt;/p&gt;
+&lt;p&gt;本文和本项目全部基于 &lt;span class="caps"&gt;AI&lt;/span&gt; Coding&amp;nbsp;产生，包括项目代码、文档以及这篇文章本身。&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h2 id="_1"&gt;为什么做这个&lt;/h2&gt;
+&lt;p&gt;实验室里的试剂管理，很少有真正“重要”的操作，却有大量重复的动作：登录平台、搜索试剂、核对规格、把网页截图发到群里、询问课题组和收货地址、等管理员确认，最后再回到平台检查订单有没有生成。库存清理和危废提交也类似——流程固定，但需要填写的字段不少，新成员往往要问好几遍。&lt;/p&gt;
+&lt;p&gt;北京大学的试剂管理平台已经把采购、库存、管控品和危废纳入了同一套系统。我想解决的，是它与用户之间最后一公里的问题：&lt;strong&gt;能不能不打开网页，直接在每天使用的聊天窗口里把事说清楚、把流程走完？&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;这就是 &lt;strong&gt;&lt;span class="caps"&gt;PKU&lt;/span&gt; ReAgent&lt;/strong&gt;。它是一个接入飞书或企业微信的试剂管理&amp;nbsp;Agent：用户在群聊里用自然语言提出需求，它负责理解、查询、追问和准备，最终仍然通过试剂平台完成操作。它不替代原有平台，而是给平台加上一个能对话的入口。&lt;/p&gt;
+&lt;h2 id="_2"&gt;它具体能做什么&lt;/h2&gt;
+&lt;h3 id="_3"&gt;采购：从一句话到一张可确认的订单&lt;/h3&gt;
+&lt;p&gt;可以直接说：&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;帮我买 2&amp;nbsp;瓶无水乙醇，要试剂周转中心的。&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;机器人会搜索商品、列出候选，必要时追问规格和数量；如果账号有常用的课题组、收货人、地址和采购要求，它会自动带出。采购范围严格限定在试剂周转中心，不会因为一句“换一家供应商”就执行其他渠道的下单。&lt;/p&gt;
+&lt;p&gt;真正下单前，它会先给出完整摘要：商品、数量、单价、合计、课题组、收货人、地址、采购要求以及本次请求号。只有用户明确确认之后，代码才会把商品加入购物车并提交订单；提交后还会用请求号回查订单列表，确认订单确实生成并告知订单号和状态。如果遇到网络异常、接口返回成功但查不到订单，它会提示到平台核对，&lt;strong&gt;不会自动重试&lt;/strong&gt;，以免重复下单。&lt;/p&gt;
+&lt;h3 id="_4"&gt;库存与管控品：先查清楚，再决定要不要动&lt;/h3&gt;
+&lt;p&gt;库存功能支持按课题组检索现有试剂，并在确认后清理指定条目。清理同样是“先给摘要、再确认、后提交”，提交后会重新检索库存，检查条目是否真的消失、数量是否真的减少。&lt;/p&gt;
+&lt;p&gt;管控品购买需要填写购买用途、使用频次、看管人员和身份证号等信息。Agent 会逐项追问，身份证号这类敏感信息则引导到私聊填写，群聊里只显示“已填写（隐藏）”；购买完成后，还可以按确认结果清理对应的 &lt;span class="caps"&gt;CAS&lt;/span&gt;&amp;nbsp;库存。&lt;/p&gt;
+&lt;h3 id="_5"&gt;危废：把固定表单变成一次对话&lt;/h3&gt;
+&lt;p&gt;危废提交目前覆盖五类常见场景：桶装废液、化学沾染物、利器/针头、柱层析硅胶，以及瓶装废试剂。用户说明废弃物类型和数量后，Agent&amp;nbsp;会补齐必要信息、生成提交摘要并等待确认；提交后查询新增的回收单号，确认回收记录已经产生。&lt;/p&gt;
+&lt;p&gt;其他危废大类预留了配置和分发入口，但还没有开放。宁可明确地说“暂时不支持”，也不让模型对着一知半解的表单自由发挥。&lt;/p&gt;
+&lt;h3 id="_6"&gt;群聊协作：每个人都能提需求，但不会互相覆盖&lt;/h3&gt;
+&lt;p&gt;在课题组群里，采购往往不是一个人的事。有人要溶剂，有人要耗材，还有人要清理库存。&lt;span class="caps"&gt;PKU&lt;/span&gt; ReAgent&amp;nbsp;用请求池把这些需求分开管理：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;每个成员可以在同一个群里维护自己的开放请求，一个请求可以包含采购、库存清理、危废提交等多个任务；&lt;/li&gt;
+&lt;li&gt;请求人确认后，系统把任务合并成一张任务单，再由主人最终审批；&lt;/li&gt;
+&lt;li&gt;飞书和企业微信都提供可操作的任务卡，点击“确认提交”“同意执行”即可，文字回复也仍然可用；&lt;/li&gt;
+&lt;li&gt;修改或追加任务会让请求版本增加，旧的确认自动失效，避免“确认的是旧清单，执行的是新清单”；&lt;/li&gt;
+&lt;li&gt;请求超时后，可以引用通知或带请求号继续，系统会保留原请求者并重新走确认流程；&lt;/li&gt;
+&lt;li&gt;所有活跃请求共享一份平台登录会话，一段时间没有平台操作就自动注销。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;对于主人自己发起的请求，一次确认即可，不需要自己再审批自己。&lt;/p&gt;
+&lt;h2 id="_7"&gt;关键原则：模型负责理解，代码负责边界&lt;/h2&gt;
+&lt;p&gt;让大模型操作真实业务系统，最不能省略的就是约束。&lt;span class="caps"&gt;PKU&lt;/span&gt; ReAgent&amp;nbsp;的设计里，提示词负责告诉模型“应该怎么做”，但真正的安全边界在代码里：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;封闭工具白名单&lt;/strong&gt;：模型只能调用搜索商品、查看详情、检索库存、准备订单等有限工具。它看不到 &lt;code&gt;submit_order&lt;/code&gt;，也拿不到原始平台接口、&lt;span class="caps"&gt;HTTP&lt;/span&gt;&amp;nbsp;请求、浏览器、文件系统或代码执行能力；供货商切换参数同样不存在。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;提交动作必须经过确认&lt;/strong&gt;：订单、库存清理和危废提交都需要用户确认；最终提交由代码完成，而不是模型“顺手”调用一个工具。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;结果以回查为准&lt;/strong&gt;：接口返回成功不算完成，订单、回收单和库存变化都要在提交后重新查询。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;输入与频次门控&lt;/strong&gt;：过长输入、过高频次会在进入模型之前被拦截，超限后进入冷静期。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;审计与调试保护&lt;/strong&gt;：关键门控、工具调用和审批结果写入结构化审计日志；开启调试模式时，真实提交默认被拦截，必须显式授权才放行。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;敏感信息不进群聊和模型上下文&lt;/strong&gt;：密码、验证码、身份证号等通过私聊或环境变量提供，私聊正文不会进入群消息，也不会出现在审计日志里。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;自动注销&lt;/strong&gt;：不使用时共享会话会登出，避免长期占用登录态。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;这些限制有时会让机器人显得“不够聪明”，但试剂采购涉及真实经费、库存和危险废物，&lt;strong&gt;可解释、可追责比“什么都能做”更重要&lt;/strong&gt;。&lt;/p&gt;
+&lt;h2 id="_8"&gt;技术骨架&lt;/h2&gt;
+&lt;p&gt;项目使用 Python 编写，核心依赖只有 &lt;code&gt;requests&lt;/code&gt;、&lt;code&gt;cryptography&lt;/code&gt;、&lt;code&gt;SQLAlchemy&lt;/code&gt; 和 &lt;code&gt;python-dotenv&lt;/code&gt; 等少数库，按职责拆成几层：&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;模块&lt;/th&gt;
+&lt;th&gt;职责&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;agent_core/&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;通用 Agent 运行时：对话循环、工具白名单、请求池、审批、门控、审计、历史压缩&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;platform_backend/&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;北大试剂平台能力：统一身份认证登录、采购、库存、管控品、危废和 Agent 业务规则&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;chat_platforms/&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;飞书、企业微信适配：长连接、消息与引用、任务卡、管理入口&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;apps/&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;组装入口：部署向导、机器人启动和任务执行进程&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;平台登录走北京大学统一身份认证（&lt;span class="caps"&gt;IAAA&lt;/span&gt;）的 OAuth 流程，密码按平台前端相同的方式用 &lt;span class="caps"&gt;RSA&lt;/span&gt; 加密；支持图形验证码、手机令牌 &lt;span class="caps"&gt;OTP&lt;/span&gt; 以及短信/邮件验证码的人机协作。模型侧以 OpenAI 兼容接口为主，也内置了 DeepSeek 和智谱 &lt;span class="caps"&gt;GLM&lt;/span&gt; 的适配选项。提示词与 Skill 都以 Markdown 维护，流程调整通常不需要改 Python&amp;nbsp;代码。&lt;/p&gt;
+&lt;p&gt;一次请求大致是这样流动的：&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;群聊消息
+    │
+    ▼
+输入限制门控 → 请求池调度 → 任务 Agent
+                                │
+                                ▼
+                     工具白名单 + 参数校验
+                                │
+                                ▼
+                    北大试剂平台（只读查询/准备）
+                                │
+                                ▼
+                 请求人确认 → 主人审批 → 提交与回查
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+
+&lt;h2 id="_9"&gt;使用与部署方式&lt;/h2&gt;
+&lt;p&gt;项目目前只在内部测试环境中部署，代码和发布包暂不对外提供。下面的命令用于说明部署与使用方式；如需试用或了解后续进展，欢迎联系我。&lt;/p&gt;
+&lt;p&gt;项目通过环境变量或 &lt;code&gt;.env&lt;/code&gt; 配置模型、平台账号和聊天平台凭据，首次部署可以运行交互式向导：&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;python&lt;span class="w"&gt; &lt;/span&gt;-m&lt;span class="w"&gt; &lt;/span&gt;apps.quick_start
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+
+&lt;p&gt;启动机器人：&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;python&lt;span class="w"&gt; &lt;/span&gt;-m&lt;span class="w"&gt; &lt;/span&gt;apps.bot&lt;span class="w"&gt; &lt;/span&gt;feishu
+&lt;span class="c1"&gt;# 或&lt;/span&gt;
+python&lt;span class="w"&gt; &lt;/span&gt;-m&lt;span class="w"&gt; &lt;/span&gt;apps.bot&lt;span class="w"&gt; &lt;/span&gt;wecom
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+
+&lt;p&gt;也可以先在命令行里体验完整流程，模拟模式下不会真正提交：&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;python&lt;span class="w"&gt; &lt;/span&gt;-m&lt;span class="w"&gt; &lt;/span&gt;platform_backend.agent&lt;span class="w"&gt; &lt;/span&gt;--dry-run
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+
+&lt;p&gt;部署文档、工具说明和架构文档均随项目维护，目前暂不对外公开。需要提醒的是：机器人必须使用本人账号并在授权范围内操作；密码、Cookie、token、&lt;span class="caps"&gt;API&lt;/span&gt; Key 等只应放在本地 &lt;code&gt;.env&lt;/code&gt; 中，不要写进源码、文档或聊天记录。图形验证码通过正常方式识别或人工输入完成，项目没有绕过验证码的机制。&lt;/p&gt;
+&lt;h2 id="_10"&gt;写在最后&lt;/h2&gt;
+&lt;p&gt;&lt;span class="caps"&gt;PKU&lt;/span&gt; ReAgent 目前仍在测试和持续迭代：暂未提供 &lt;span class="caps"&gt;MCP&lt;/span&gt; Server，原生 Anthropic/Gemini&amp;nbsp;适配器尚未实现，短信/邮件验证码需要用户先在平台触发发送，危废也只开放了五类。这些都写在文档的“当前限制”里，而不是藏起来。&lt;/p&gt;
+&lt;p&gt;我希望它最终变成课题组里一个可靠的小助手：少一次截图，少一遍抄地址，少一次“到底下单没有”的追问，把时间留给实验本身。&lt;/p&gt;
+&lt;p&gt;如果你也在维护类似的实验室流程，或者对 Agent 的安全边界有不同看法，欢迎和我交流。最后再次说明：本项目目前仍在测试，暂未开源；本文和本项目全部基于 &lt;span class="caps"&gt;AI&lt;/span&gt; Coding&amp;nbsp;产生。&lt;/p&gt;</content><category term="softwares"/><category term="AI Agent"/><category term="chatbot"/><category term="lab management"/></entry><entry><title>MassLynxSampleMonitor</title><link href="https://www.wangqixuan.cn/blogs/softwares/mlspm.html" rel="alternate"/><published>2026-04-17T16:00:00+08:00</published><updated>2026-04-17T16:00:00+08:00</updated><author><name>Qixuan Wang</name></author><id>tag:www.wangqixuan.cn,2026-04-17:/blogs/softwares/mlspm.html</id><summary type="html">A desktop application to monitor Waters® MassLynx sample panel status, based on &lt;span class="caps"&gt;WPF&lt;/span&gt;.</summary><content type="html">&lt;h1 id="masslynx-v20"&gt;MassLynx样品盘监控程序&amp;nbsp;v2.0&lt;/h1&gt;
 &lt;h2 id="_1"&gt;简介&lt;/h2&gt;
 &lt;p&gt;MassLynx样品盘监控程序是一款专为Waters&amp;nbsp;MassLynx质谱仪设计的样品盘状态监控工具。该程序能够实时监控样品盘的使用情况，帮助实验室人员在仪器繁忙时快速识别哪些格子已完成作业处于空闲状态、判断格子的样品归属，以及锁定重要样品防止被误拿，提高实验效率。&lt;/p&gt;
 &lt;h2 id="v20"&gt;更新日志&amp;nbsp;v2.0&lt;/h2&gt;
